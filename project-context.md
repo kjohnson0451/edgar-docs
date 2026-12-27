@@ -1,0 +1,52 @@
+# Edgar Pipeline: shared context
+
+Edgar Pipeline ingests SEC EDGAR filings, starting with Form 4 insider
+transactions. Each service has its own repo, cloned side by side in one
+folder.
+
+| Repo | Role |
+|---|---|
+| `edgar-fetcher` | Go. Finds filings and sends them to the parser. |
+| `edgar-parser` | Python. Turns filing XML into structured data. |
+| `edgar-schemas` | JSON Schema contracts between services. |
+| `edgar-pipeline` | Kubernetes manifests only. |
+| `edgar-github-config` | Terraform for GitHub repo settings and rulesets. |
+| `edgar-docs` | ADRs and this file. |
+
+## Decisions
+- Before changing behavior that crosses services, read the matching ADR.
+  `../edgar-docs/README.md` lists which one covers what.
+- If two ADRs disagree, the one that amends the other wins.
+- Don't rewrite an accepted ADR. Propose a new one that amends it.
+- If a request conflicts with an ADR, say so before writing code.
+
+## Rules that are easy to break
+- `edgar-fetcher` never runs more than one replica (ADR-0008).
+- Never poll `/cgi-bin/browse-edgar`. Use the daily index files (ADR-0009).
+- Every request to SEC goes through the shared rate limiter and sends the
+  configured User-Agent (ADR-0009).
+- 422 is only for a filing that can't be parsed (ADR-0007).
+- Only `edgar-store` writes to Postgres (ADR-0003).
+- Never edit generated types by hand. Change the schema in `edgar-schemas`,
+  tag it, bump the pin, and run `make generate` (ADR-0002).
+- Keep transport separate from business logic (ADR-0001).
+
+## Decided but not built yet
+Remove a line when its change is merged.
+- ADR-0003, 0005, 0010: `edgar-store` and Postgres don't exist.
+- ADR-0006: `edgar-parser` has only `/healthz` and the generated
+  `FilingEnvelope` model.
+- ADR-0007: `edgar-fetcher` still treats every 4xx as permanent.
+- ADR-0009: `edgar-fetcher` still checks only the current UTC day.
+
+## How to work with me
+- Explain why before making a change. Keep changes small.
+- Tests: ask me to predict the behavior first, then write them.
+- Prefer mainstream, well-supported tools. Name the tradeoff if you don't.
+- Use literal, descriptive names.
+- Comments explain the current code. History belongs in commit messages.
+
+## Commits and PRs
+- I commit and push. Give me the message.
+- Use conventional commits, with `infra:` for infrastructure. Imperative and
+  short, one concern per PR.
