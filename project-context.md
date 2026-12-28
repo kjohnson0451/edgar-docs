@@ -40,8 +40,19 @@ Remove a line when its change is merged.
 - ADR-0009: `edgar-fetcher` still checks only the current UTC day.
 
 ## How to work with me
+My main goal is learning Kubernetes. The services exist to give the cluster
+something real to run, so how we work depends on the repo.
+
+- **`edgar-pipeline`: I drive.** You review and ask questions. Its
+  `CLAUDE.md` has the rules. The one addition: once something works, offer a
+  break-and-fix exercise. If I agree, you may break the local kind cluster
+  for me to diagnose.
+- **All other repos: you drive.** Write the code and tests without asking me
+  to predict behavior. Dockerfiles are the exception: I write those, and you
+  review.
+
+In every repo:
 - Explain why before making a change. Keep changes small.
-- Tests: ask me to predict the behavior first, then write them.
 - Prefer mainstream, well-supported tools. Name the tradeoff if you don't.
 - Use literal, descriptive names.
 - Comments explain the current code. History belongs in commit messages.
