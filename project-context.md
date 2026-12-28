@@ -37,7 +37,6 @@ Remove a line when its change is merged.
 - ADR-0006: `edgar-parser` has only `/healthz` and the generated
   `FilingEnvelope` model.
 - ADR-0007: `edgar-fetcher` still treats every 4xx as permanent.
-- ADR-0009: `edgar-fetcher` still checks only the current UTC day.
 
 ## How to work with me
 My main goal is learning Kubernetes. The services exist to give the cluster
