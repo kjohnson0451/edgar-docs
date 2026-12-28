@@ -36,7 +36,8 @@ Remove a line when its change is merged.
 - ADR-0003, 0005, 0010: `edgar-store` and Postgres don't exist.
 - ADR-0006: `edgar-parser` has only `/healthz` and the generated
   `FilingEnvelope` model.
-- ADR-0007: `edgar-fetcher` still treats every 4xx as permanent.
+- ADR-0007: `edgar-parser` doesn't override FastAPI's default 422 for
+  validation errors yet.
 
 ## How to work with me
 My main goal is learning Kubernetes. The services exist to give the cluster
