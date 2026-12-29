@@ -34,10 +34,9 @@ folder.
 ## Decided but not built yet
 Remove a line when its change is merged.
 - ADR-0003, 0005, 0010: `edgar-store` and Postgres don't exist.
-- ADR-0006: `edgar-parser` has only `/healthz` and the generated
-  `FilingEnvelope` model.
-- ADR-0007: `edgar-parser` doesn't override FastAPI's default 422 for
-  validation errors yet.
+- ADR-0004: `edgar-parser` returns 200 after only logging the parsed filing,
+  because `edgar-store` doesn't exist. Replace `LoggingFilingStore` with an
+  HTTP client when it does.
 
 ## How to work with me
 My main goal is learning Kubernetes. The services exist to give the cluster
