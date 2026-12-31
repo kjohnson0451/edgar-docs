@@ -7,7 +7,7 @@ context that Claude Code loads in the other repos.
 
 | Working on | Read |
 |---|---|
-| `edgar-fetcher` polling or SEC requests | 0009, 0008 |
+| `edgar-fetcher` polling or SEC requests | 0009, 0008, 0010 |
 | `edgar-fetcher` retries and errors | 0007, then 0004 |
 | `edgar-parser` | 0006, then 0007 and 0004 |
 | `edgar-store` or Postgres | 0003, 0005, 0010, 0011, 0012 |
@@ -46,6 +46,6 @@ built yet.
 
 ## Other files
 
-- `project-context.md`: shared rules, imported by the `CLAUDE.md` in each repo.
-  Keep it short, because it loads in every session.
+- `project-context.md`: shared rules, imported by the `CLAUDE.md` in the service
+  repos and `edgar-pipeline`. Keep it short, because it loads in every session.
 - `adr-template.md`: the starting point for a new ADR.
