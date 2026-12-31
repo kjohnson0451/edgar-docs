@@ -40,7 +40,8 @@ Remove a line when its change is merged.
 - ADR-0004: `edgar-parser` returns 200 after only logging the parsed filing,
   because `edgar-store` doesn't exist. Replace `LoggingFilingStore` with an
   HTTP client when it does.
-- ADR-0011, 0012, 0013: `edgar-api` has a repo but no code.
+- ADR-0011, 0012: `edgar-store` doesn't exist, so `edgar-api` returns 503 from
+  the filing endpoints and `/readyz`.
 
 ## How to work with me
 My main goal is learning Kubernetes. The services exist to give the cluster
