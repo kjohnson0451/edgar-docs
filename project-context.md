@@ -41,7 +41,8 @@ Remove a line when its change is merged.
   because `edgar-store` doesn't exist. Replace `LoggingFilingStore` with an
   HTTP client when it does.
 - ADR-0011, 0012: `edgar-store` doesn't exist, so `edgar-api` returns 503 from
-  the filing endpoints and `/readyz`.
+  the filing endpoints and `/readyz`. `/readyz` needs `edgar-store` to serve
+  `GET /healthz`.
 
 ## How to work with me
 My main goal is learning Kubernetes. The services exist to give the cluster
