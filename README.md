@@ -10,8 +10,9 @@ context that Claude Code loads in the other repos.
 | `edgar-fetcher` polling or SEC requests | 0009, 0008 |
 | `edgar-fetcher` retries and errors | 0007, then 0004 |
 | `edgar-parser` | 0006, then 0007 and 0004 |
-| `edgar-store` or Postgres | 0003, 0005, 0010 |
-| Schemas and generated types | 0002 |
+| `edgar-store` or Postgres | 0003, 0005, 0010, 0011, 0012 |
+| `edgar-api` | 0012, then 0011 and 0013 |
+| Schemas and generated types | 0002, 0011 |
 | A new service, or Go vs. Python | 0001, 0003 |
 
 ## All ADRs
@@ -19,8 +20,8 @@ context that Claude Code loads in the other repos.
 | ADR | Decision | Amended by |
 |---|---|---|
 | [0001](adr-0001-language-choice.md) | Go for I/O-shaped services, Python for data-shaped ones | 0002, 0003 |
-| [0002](adr-0002-shared-wire-contracts.md) | JSON Schema contracts in `edgar-schemas`, with generated types | |
-| [0003](adr-0003-edgar-store-single-writer.md) | `edgar-store` is the only Postgres writer | 0010 |
+| [0002](adr-0002-shared-wire-contracts.md) | JSON Schema contracts in `edgar-schemas`, with generated types | 0011 |
+| [0003](adr-0003-edgar-store-single-writer.md) | `edgar-store` is the only Postgres writer | 0010, 0011 |
 | [0004](adr-0004-retry-semantics.md) | HTTP status codes decide whether a call is retried | 0007 |
 | [0005](adr-0005-retain-raw-filing-xml.md) | Keep raw filing XML in its own table | |
 | [0006](adr-0006-edgar-parser-initial-scope.md) | `edgar-parser` starts with Form 4 non-derivative transactions | |
@@ -28,6 +29,9 @@ context that Claude Code loads in the other repos.
 | [0008](adr-0008-single-replica-fetcher.md) | `edgar-fetcher` runs one replica with the Recreate strategy | |
 | [0009](adr-0009-sec-access-and-lookback.md) | SEC access rules and a 4-day lookback | |
 | [0010](adr-0010-edgar-store-tracks-filing-status.md) | `edgar-store` tracks the status of each filing | |
+| [0011](adr-0011-edgar-api-reads-through-edgar-store.md) | `edgar-api` forwards reads to `edgar-store` and passes responses through | |
+| [0012](adr-0012-edgar-api-initial-scope.md) | `edgar-api` starts with two read-only filing endpoints | |
+| [0013](adr-0013-edgar-api-authentication.md) | Clients send an API key to use `edgar-api` | |
 
 Accepted means decided, not built. See `project-context.md` for what isn't
 built yet.

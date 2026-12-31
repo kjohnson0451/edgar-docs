@@ -8,6 +8,7 @@ folder.
 |---|---|
 | `edgar-fetcher` | Go. Finds filings and sends them to the parser. |
 | `edgar-parser` | Python. Turns filing XML into structured data. |
+| `edgar-api` | Go. Checks API keys and forwards outside reads to `edgar-store`. |
 | `edgar-schemas` | JSON Schema contracts between services. |
 | `edgar-pipeline` | Kubernetes manifests only. |
 | `edgar-github-config` | Terraform for GitHub repo settings and rulesets. |
@@ -27,6 +28,8 @@ folder.
   configured User-Agent (ADR-0009).
 - 422 is only for a filing that can't be parsed (ADR-0007).
 - Only `edgar-store` writes to Postgres (ADR-0003).
+- `edgar-api` never connects to Postgres or parses filing data. It forwards
+  listed `GET` paths to `edgar-store` and nothing else (ADR-0011).
 - Never edit generated types by hand. Change the schema in `edgar-schemas`,
   tag it, bump the pin, and run `make generate` (ADR-0002).
 - Keep transport separate from business logic (ADR-0001).
@@ -37,6 +40,7 @@ Remove a line when its change is merged.
 - ADR-0004: `edgar-parser` returns 200 after only logging the parsed filing,
   because `edgar-store` doesn't exist. Replace `LoggingFilingStore` with an
   HTTP client when it does.
+- ADR-0011, 0012, 0013: `edgar-api` has a repo but no code.
 
 ## How to work with me
 My main goal is learning Kubernetes. The services exist to give the cluster
