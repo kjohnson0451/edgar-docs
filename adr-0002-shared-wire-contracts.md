@@ -2,6 +2,7 @@
  
 ## Status
 Accepted. Amends ADR-0001 (replaces its "JSON contract lives twice" consequence).
+Amended by ADR-0011.
  
 ## Context
 ADR-0001 noted that the `FilingEnvelope` contract between `edgar-fetcher`

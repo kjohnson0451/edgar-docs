@@ -1,7 +1,8 @@
 # ADR-0003: edgar-store as the Single Postgres Writer
 
 ## Status
-Accepted. Amends ADR-0001 (adds a fifth tier). Amended by ADR-0010.
+Accepted. Amends ADR-0001 (adds a fifth tier). Amended by ADR-0010 and
+ADR-0011.
 
 ## Context
 `edgar-parser` turns raw Form 4 XML into structured data, and that data
