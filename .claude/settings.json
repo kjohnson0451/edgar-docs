@@ -9,6 +9,7 @@
       "../edgar-store"
     ],
     "deny": [
+      "Edit(~/Workspace/edgar-pipeline/manifests/**)",
       "Read(~/Workspace/edgar-pipeline/**/*.env)"
     ]
   }
