@@ -9,12 +9,6 @@
       "../edgar-store"
     ],
     "deny": [
-      "Edit(~/Workspace/edgar-api/**)",
-      "Edit(~/Workspace/edgar-fetcher/**)",
-      "Edit(~/Workspace/edgar-parser/**)",
-      "Edit(~/Workspace/edgar-pipeline/**)",
-      "Edit(~/Workspace/edgar-schemas/**)",
-      "Edit(~/Workspace/edgar-store/**)",
       "Read(~/Workspace/edgar-pipeline/**/*.env)"
     ]
   }
