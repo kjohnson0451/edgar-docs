@@ -9,6 +9,7 @@ folder.
 | `edgar-fetcher` | Go. Finds filings and sends them to the parser. |
 | `edgar-parser` | Python. Turns filing XML into structured data. |
 | `edgar-api` | Go. Checks API keys and forwards outside reads to `edgar-store`. |
+| `edgar-store` | Go. Owns Postgres. Stores filings, tracks their status, and serves reads. |
 | `edgar-schemas` | JSON Schema contracts between services. |
 | `edgar-pipeline` | Kubernetes manifests only. |
 | `edgar-github-config` | Terraform for GitHub repo settings and rulesets. |
@@ -36,13 +37,13 @@ folder.
 
 ## Decided but not built yet
 Remove a line when its change is merged.
-- ADR-0003, 0005, 0010: `edgar-store` and Postgres don't exist.
+- ADR-0003, 0005, 0010: `edgar-store` only serves `GET /healthz`. It doesn't
+  connect to Postgres, and Postgres isn't deployed.
 - ADR-0004: `edgar-parser` returns 200 after only logging the parsed filing,
-  because `edgar-store` doesn't exist. Replace `LoggingFilingStore` with an
-  HTTP client when it does.
-- ADR-0011, 0012: `edgar-store` doesn't exist, so `edgar-api` returns 503 from
-  the filing endpoints and `/readyz`. `/readyz` needs `edgar-store` to serve
-  `GET /healthz`.
+  because `edgar-store` can't accept filings yet. Replace `LoggingFilingStore`
+  with an HTTP client when it can.
+- ADR-0011, 0012: `edgar-store` doesn't serve the filing endpoints, so
+  `edgar-api` passes through its 404s. `edgar-store` also has no OpenAPI file.
 
 ## How to work with me
 My main goal is learning Kubernetes. The services exist to give the cluster

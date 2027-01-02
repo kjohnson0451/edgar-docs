@@ -10,7 +10,7 @@ context that Claude Code loads in the other repos.
 | `edgar-fetcher` polling or SEC requests | 0009, 0008, 0010 |
 | `edgar-fetcher` retries and errors | 0007, then 0004 |
 | `edgar-parser` | 0006, then 0007 and 0004 |
-| `edgar-store` or Postgres | 0003, 0005, 0010, 0011, 0012 |
+| `edgar-store` or Postgres | 0003, 0005, 0010, 0011, 0012, then 0007 and 0004 |
 | `edgar-api` | 0012, then 0011 and 0013 |
 | Schemas and generated types | 0002, 0011 |
 | A new service, or Go vs. Python | 0001, 0003 |
