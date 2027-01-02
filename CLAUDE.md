@@ -13,8 +13,9 @@
 
 ## Checking docs against the code
 - The service repos, `edgar-schemas`, and `edgar-pipeline` are readable from
-  here. Use them to check "Decided but not
-  built yet" in `project-context.md`. Never edit them from here.
+  here. Use them to check "Decided but not built yet" in `project-context.md`.
+  Edit them from here only when I ask, and never edit the manifests in
+  `edgar-pipeline`.
 - My local clones can be behind GitHub, so say which commit you checked.
 
 ## Writing
